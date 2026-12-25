@@ -2,7 +2,7 @@
 
 Document ID: `BR-LY-001`  
 Version: `0.1`  
-Status: `DRAFT — PENDING BUSINESS REVIEW`  
+Status: `APPROVED FOR ARCHITECTURE`  
 Date: `2026-12-26`
 
 ## 1. Product vision
@@ -170,9 +170,9 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 
 ## 10. Review decision
 
-This document is not approved for architecture or implementation until the open decisions,
-MVP boundary, and requirements are reviewed by the product owner.
+This document is approved as the business baseline for architecture. Implementation still
+requires a separately approved architecture and implementation plan.
 
-Approval ID: `TBD`  
-Approved by: `TBD`  
-Approved date: `TBD`
+Approval ID: `BR-LY-001-APPROVED`  
+Approved by: `User`  
+Approved date: `2026-12-26`
