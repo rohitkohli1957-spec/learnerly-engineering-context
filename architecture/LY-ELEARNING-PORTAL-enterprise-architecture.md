@@ -34,6 +34,7 @@ These are architectural targets, not detailed service-level objectives. Quantita
 - Certification
 - Goals
 - Reviews and Ratings
+- Course Analytics
 - Administration
 
 ## 4. Business domain boundaries
@@ -44,7 +45,7 @@ The MVP may deploy these boundaries within one shared backend, but code modules 
 
 ## 5. High-level data architecture
 
-The backend is the system of record for users, roles, courses, course content metadata, enrollments, progress, assessment attempts, certificates, goals, reviews, and moderation decisions. PostgreSQL is the target durable relational store. Large media files should be treated as externally stored content referenced by metadata; the exact storage service is a solution-design decision. Mobile local storage may support caching and offline resilience but must not become the authoritative source for synchronized progress.
+The backend is the system of record for users, roles, courses, course content metadata, enrollments, progress, assessment attempts, certificates, goals, reviews, moderation decisions, and analytics projections. PostgreSQL is the target durable relational store. Large media files should be treated as externally stored content referenced by metadata; the exact storage service is a solution-design decision. Mobile local storage may support caching and offline resilience but must not become the authoritative source for synchronized progress.
 
 ## 6. Technology stack
 
@@ -72,7 +73,7 @@ External and cross-module integrations shall use explicit contracts. Initial int
 
 ## 10. Observability architecture
 
-The backend shall produce structured logs, request correlation identifiers, error metrics, and business telemetry for enrollment, progress synchronization, course approval, assessment recording, and certificate issuance. Operational dashboards and alert thresholds are solution-design concerns, but all domain operations should expose enough context for diagnosis without logging secrets or sensitive content.
+The backend shall produce structured logs, request correlation identifiers, error metrics, and business telemetry for enrollment, progress synchronization, course approval, assessment recording, certificate issuance, and analytics generation. Operational dashboards and alert thresholds are solution-design concerns, but all domain operations should expose enough context for diagnosis without logging secrets or sensitive content.
 
 ## 11. Infrastructure architecture
 
@@ -97,3 +98,181 @@ The MVP should use a simple deployable topology centered on the shared FastAPI b
 - Web framework selection
 - Deployment platform and environments
 - Quantitative NFR targets
+
+## 12. Architecture communication diagram
+
+```mermaid
+flowchart LR
+    Learner[ Learner Flutter App ]
+    Instructor[ Instructor Flutter App ]
+    Web[ Web Client ]
+    API[ Shared FastAPI Backend<br/>API and application services ]
+
+    Identity[Identity and Profile]
+    Catalog[Course Catalog]
+    Authoring[Authoring and Moderation]
+    Enrollment[Enrollment]
+    Learning[Learning Delivery and Progress]
+    Assessment[Assessment]
+    Certification[Certification]
+    Goals[Goals]
+    Reviews[Reviews and Ratings]
+    Analytics[Course Analytics]
+    Admin[Administration]
+    DB[(PostgreSQL)]
+    Media[(Media Storage)]
+    Events[Domain events / analytics feed]
+
+    Learner -->|HTTPS JSON APIs| API
+    Instructor -->|HTTPS JSON APIs| API
+    Web -->|HTTPS JSON APIs| API
+    API --> Identity
+    API --> Catalog
+    API --> Authoring
+    API --> Enrollment
+    API --> Learning
+    API --> Assessment
+    API --> Certification
+    API --> Goals
+    API --> Reviews
+    API --> Analytics
+    API --> Admin
+    Identity --> DB
+    Catalog --> DB
+    Authoring --> DB
+    Enrollment --> DB
+    Learning --> DB
+    Assessment --> DB
+    Certification --> DB
+    Goals --> DB
+    Reviews --> DB
+    Admin --> DB
+    Authoring -->|approved metadata| Catalog
+    Enrollment -->|access decision| Learning
+    Learning -->|completion| Certification
+    Learning -->|activity events| Events
+    Enrollment -->|enrollment events| Events
+    Assessment -->|score events| Events
+    Reviews -->|review events| Events
+    Catalog -->|course events| Events
+    Events --> Analytics
+    Learning -->|content metadata| Media
+```
+
+Client applications communicate only through the shared FastAPI API. Domain modules communicate through explicit application interfaces and domain events. Direct client-to-database access is not permitted.
+
+## 13. Data architecture diagram
+
+```mermaid
+flowchart TB
+    Clients[Mobile and Web Clients]
+    API[FastAPI API]
+    Tx[(PostgreSQL transactional schemas)]
+    Outbox[(Outbox / domain-event records)]
+    Projections[(Analytics read models)]
+    Media[(External media storage)]
+    Cache[(Optional client/cache layer)]
+
+    Clients -->|commands and queries| API
+    API -->|transactional writes| Tx
+    API -->|read models| Tx
+    Tx -->|transactionally recorded events| Outbox
+    Outbox -->|consumed by analytics module| Projections
+    API -->|course media references| Media
+    Clients -.->|local cache only| Cache
+    Cache -.->|sync through API| API
+    Projections -->|instructor/admin analytics| API
+```
+
+PostgreSQL owns transactional business data. Analytics read models are derived and can be rebuilt from recorded events or source data. Media storage owns binary content; PostgreSQL stores metadata and references. Client storage is a cache and synchronization aid, never the source of truth.
+
+## 14. Integration architecture diagram
+
+```mermaid
+flowchart LR
+    Mobile[Flutter Mobile Clients]
+    Browser[Web Client]
+    API[FastAPI Integration Boundary]
+    Payment[Future Payment Provider<br/>not in MVP]
+    Media[Future Media Provider]
+    Notify[Future Notification Provider]
+    Credentials[Future External Credential Provider]
+    DB[(PostgreSQL)]
+
+    Mobile -->|HTTPS, versioned API| API
+    Browser -->|HTTPS, versioned API| API
+    API -->|enrollment adapter| Payment
+    API -->|media adapter| Media
+    API -->|notification adapter| Notify
+    API -->|credential adapter| Credentials
+    API --> DB
+```
+
+The MVP uses a simulated enrollment adapter. Future providers must be introduced behind application-level ports so domain modules do not depend directly on vendor SDKs. Each integration requires timeout, retry, error mapping, correlation ID, and audit behavior in solution design.
+
+## 15. Observability architecture diagram
+
+```mermaid
+flowchart LR
+    Clients[Mobile and Web Clients]
+    API[FastAPI API]
+    Domains[Domain modules]
+    Logs[Structured logs]
+    Metrics[Metrics]
+    Traces[Request traces]
+    Events[Business events]
+    Dash[Operational dashboards]
+    Alerts[Alerts]
+    Audit[Audit trail]
+
+    Clients -->|client request ID| API
+    API --> Domains
+    API --> Logs
+    API --> Metrics
+    API --> Traces
+    Domains --> Events
+    Domains --> Audit
+    Logs --> Dash
+    Metrics --> Dash
+    Traces --> Dash
+    Events --> Dash
+    Metrics --> Alerts
+    Audit --> Dash
+```
+
+Every request should carry a correlation ID. Business events should identify project, actor type, aggregate identifier, operation, outcome, and timestamp without exposing secrets or sensitive content. Minimum monitored journeys are enrollment, progress synchronization, course approval, assessment submission, certificate issuance, and analytics refresh.
+
+## 16. Infrastructure architecture diagram
+
+```mermaid
+flowchart TB
+    Users[ Learners, Instructors, Administrators ]
+    Edge[HTTPS entry point / reverse proxy]
+    App[Shared FastAPI application]
+    Worker[Optional background worker<br/>for non-blocking jobs]
+    DB[(Managed PostgreSQL or PostgreSQL host)]
+    Backup[(Encrypted database backups)]
+    Media[(Media storage)]
+    Obs[Logs, metrics, traces]
+    Secrets[Secret management]
+    CI[CI/CD pipeline]
+
+    Users --> Edge
+    Edge --> App
+    App --> DB
+    App --> Media
+    App --> Obs
+    App --> Secrets
+    App -.-> Worker
+    Worker -.-> DB
+    Worker -.-> Obs
+    DB --> Backup
+    CI -->|validated deployment| App
+    CI -->|migration control| DB
+```
+
+This is a logical topology, not a commitment to a specific cloud or container platform. The first deployment must provide HTTPS, isolated environments, PostgreSQL migrations, backups, health checks, secret management, and observable application behavior. Exact hosting and deployment technology remain solution-design decisions.
+
+## 17. Course Analytics boundary
+
+Course Analytics is a supporting domain. It consumes catalog, enrollment, progress, assessment, completion, certificate, rating, and review events. It owns derived reporting models and query-oriented metrics, but does not own the source transactions. Initial reports include course views, enrollments, progress distribution, completion rate, assessment score distribution, certificate issuance, ratings, and review trends.
