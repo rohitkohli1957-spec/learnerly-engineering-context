@@ -1,7 +1,9 @@
 # LY-ELEARNING-PORTAL — FastAPI API Contract
 
 Project ID: `LY-ELEARNING-PORTAL`
-Status: Draft for review
+Status: Approved
+Approved by: User
+Approval date: 2026-12-26
 Owner: Backend Architect
 Source: approved module and PostgreSQL designs
 
