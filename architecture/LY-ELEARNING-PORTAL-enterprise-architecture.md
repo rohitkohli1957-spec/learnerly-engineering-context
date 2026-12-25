@@ -1,7 +1,9 @@
 # LY-ELEARNING-PORTAL — High-Level Enterprise Architecture
 
 Project ID: `LY-ELEARNING-PORTAL`
-Status: Draft for approval
+Status: Approved
+Approved by: User
+Approval date: 2026-12-26
 Requirements: `business-requirements/LY-ELEARNING-PORTAL-mvp.md`
 Approved domain baseline: `domain-analysis/LY-ELEARNING-PORTAL-domain-discovery.md`
 
