@@ -2,7 +2,7 @@
 
 Document ID: `BR-LY-001`  
 Version: `0.2`  
-Status: `DRAFT — MODULE REQUIREMENTS AND DECISIONS NEED REVIEW`  
+Status: `APPROVED FOR ARCHITECTURE`  
 Date: `2026-12-26`
 
 ## 1. Product vision
@@ -281,10 +281,12 @@ The following are proposed product decisions. Only rows marked `Approved` are bi
 ## 13. Review decision
 
 Version 0.1 was approved as the business baseline. Version 0.2 adds module-level
-requirements and proposed product decisions, so this revision requires review before
-architecture begins.
+requirements and clarifies the MVP boundary. This revision is approved as the business
+baseline for architecture.
 
 Approval ID: `BR-LY-001-APPROVED` for version 0.1  
 Approved by: `User`  
 Approved date: `2026-12-26`  
-Revision approval: `TBD`
+Revision approval: `BR-LY-001-V0.2-APPROVED`  
+Revision approved by: `User`  
+Revision approved date: `2026-12-26`
