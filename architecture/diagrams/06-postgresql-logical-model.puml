@@ -1,0 +1,63 @@
+@startuml
+title LY-ELEARNING-PORTAL - PostgreSQL Logical Model
+hide methods
+hide stereotypes
+skinparam linetype ortho
+
+entity "identity.users" as users { * user_id : uuid <<PK>>
+  -- email : citext <<UK>>
+  status : text
+}
+entity "identity.roles" as roles { * role_id : uuid <<PK>>
+  name : text <<UK>>
+}
+entity "catalog.published_courses" as courses { * course_id : uuid <<PK>>
+  instructor_id : uuid <<FK>>
+  status : text
+}
+entity "authoring.course_drafts" as drafts { * draft_id : uuid <<PK>>
+  instructor_id : uuid <<FK>>
+  status : text
+}
+entity "enrollment.enrollments" as enrollments { * enrollment_id : uuid <<PK>>
+  learner_id : uuid <<FK>>
+  course_id : uuid <<FK>>
+  -- learner_id + course_id <<UK>>
+}
+entity "learning.lesson_progress" as progress { * progress_id : uuid <<PK>>
+  enrollment_id : uuid <<FK>>
+  lesson_id : uuid <<FK>>
+  client_event_id : uuid <<UK>>
+  percent_complete : numeric
+}
+entity "assessment.assessment_attempts" as attempts { * attempt_id : uuid <<PK>>
+  learner_id : uuid <<FK>>
+  quiz_id : uuid <<FK>>
+  score : numeric
+}
+entity "certification.certificates" as certificates { * certificate_id : uuid <<PK>>
+  learner_id : uuid <<FK>>
+  course_id : uuid <<FK>>
+  -- learner_id + course_id <<UK>>
+}
+entity "reviews.course_reviews" as reviews { * review_id : uuid <<PK>>
+  learner_id : uuid <<FK>>
+  course_id : uuid <<FK>>
+  rating : smallint
+}
+entity "shared.outbox_events" as outbox { * event_id : uuid <<PK>>
+  event_type : text
+  aggregate_id : uuid
+  status : text
+}
+users ||--o{ roles : user_roles
+users ||--o{ drafts : creates
+users ||--o{ enrollments : owns
+courses ||--o{ enrollments : has
+enrollments ||--o{ progress : records
+users ||--o{ attempts : submits
+users ||--o{ certificates : receives
+courses ||--o{ certificates : awards
+users ||--o{ reviews : writes
+courses ||--o{ reviews : receives
+@enduml
