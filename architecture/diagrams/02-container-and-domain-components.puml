@@ -1,0 +1,59 @@
+@startuml
+title LY-ELEARNING-PORTAL - Backend Containers and Domain Components
+left to right direction
+skinparam componentStyle rectangle
+rectangle "Shared FastAPI Backend" as Backend {
+  component "API Layer\n(versioned HTTP contracts)" as API
+  package "Core Domain Modules" {
+    component "Identity & Profile" as Identity
+    component "Course Catalog" as Catalog
+    component "Authoring & Moderation" as Authoring
+    component "Enrollment" as Enrollment
+    component "Learning & Progress" as Learning
+    component "Assessment" as Assessment
+    component "Certification" as Certification
+    component "Goals" as Goals
+    component "Reviews & Ratings" as Reviews
+    component "Course Analytics" as Analytics
+    component "Administration" as Admin
+  }
+  component "Integration Adapters" as Adapters
+}
+database "PostgreSQL\ntransactional schemas" as DB
+database "Analytics read models" as ReadModels
+cloud "Media Storage" as Media
+queue "Domain Event / Outbox\nrecords" as Events
+API --> Identity
+API --> Catalog
+API --> Authoring
+API --> Enrollment
+API --> Learning
+API --> Assessment
+API --> Certification
+API --> Goals
+API --> Reviews
+API --> Analytics
+API --> Admin
+Authoring --> Catalog : approved course metadata
+Enrollment --> Learning : access decision
+Learning --> Certification : completion
+Catalog --> Events
+Enrollment --> Events
+Learning --> Events
+Assessment --> Events
+Reviews --> Events
+Events --> Analytics
+Analytics --> ReadModels
+Identity --> DB
+Catalog --> DB
+Authoring --> DB
+Enrollment --> DB
+Learning --> DB
+Assessment --> DB
+Certification --> DB
+Goals --> DB
+Reviews --> DB
+Admin --> DB
+Learning --> Media : media references
+API --> Adapters
+@enduml

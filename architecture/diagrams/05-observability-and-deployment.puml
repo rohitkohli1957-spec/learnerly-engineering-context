@@ -1,0 +1,45 @@
+@startuml
+title LY-ELEARNING-PORTAL - Observability and Deployment
+top to bottom direction
+skinparam componentStyle rectangle
+node "Client Devices" {
+  component "Flutter Mobile" as Mobile
+  component "Web Browser" as Browser
+}
+node "Application Environment" {
+  component "HTTPS Entry Point" as Edge
+  component "Shared FastAPI Backend" as API
+  component "Optional Background Worker" as Worker
+}
+node "Data Environment" {
+  database "PostgreSQL" as DB
+  cloud "Media Storage" as Media
+  database "Encrypted Backups" as Backup
+}
+node "Operations Environment" {
+  component "Structured Logs" as Logs
+  component "Metrics" as Metrics
+  component "Distributed Traces" as Traces
+  component "Audit Events" as Audit
+  component "Dashboards and Alerts" as Dash
+  component "Secret Management" as Secrets
+}
+Mobile --> Edge : HTTPS
+Browser --> Edge : HTTPS
+Edge --> API
+API --> DB
+API --> Media
+API ..> Worker : asynchronous jobs
+Worker --> DB
+DB --> Backup
+API --> Logs
+API --> Metrics
+API --> Traces
+API --> Audit
+API --> Secrets
+Logs --> Dash
+Metrics --> Dash
+Traces --> Dash
+Audit --> Dash
+Metrics --> Dash : alert thresholds
+@enduml

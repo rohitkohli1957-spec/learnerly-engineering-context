@@ -5,6 +5,18 @@ Status: Draft for approval
 Requirements: `business-requirements/LY-ELEARNING-PORTAL-mvp.md`
 Approved domain baseline: `domain-analysis/LY-ELEARNING-PORTAL-domain-discovery.md`
 
+## Diagram set
+
+The authoritative architecture diagrams are PlantUML diagrams in [`diagrams/`](diagrams/). They use system-context, container/component, data, sequence, and deployment notation rather than generic flowcharts:
+
+- [`01-system-context.puml`](diagrams/01-system-context.puml)
+- [`02-container-and-domain-components.puml`](diagrams/02-container-and-domain-components.puml)
+- [`03-data-architecture.puml`](diagrams/03-data-architecture.puml)
+- [`04-integration-sequence.puml`](diagrams/04-integration-sequence.puml)
+- [`05-observability-and-deployment.puml`](diagrams/05-observability-and-deployment.puml)
+
+These source files can be rendered with PlantUML to SVG or PNG for architecture reviews.
+
 ## 1. Overall architecture requirements
 
 The platform shall support a mobile-first learning marketplace with a web client, a shared backend, synchronized learner state, instructor authoring, administrator moderation, assessments, certificates, and reviews. The architecture shall preserve clear domain ownership and allow the MVP to evolve without prematurely splitting the system into distributed services.

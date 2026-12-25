@@ -1,0 +1,39 @@
+@startuml
+title LY-ELEARNING-PORTAL - Data Architecture
+top to bottom direction
+skinparam componentStyle rectangle
+rectangle "Client Data" as Client {
+  database "Mobile local cache\n(non-authoritative)" as Local
+}
+rectangle "FastAPI Application" as App {
+  component "Domain Transactions" as Tx
+  component "Synchronization API" as Sync
+  component "Outbox Publisher" as Publisher
+  component "Analytics Projector" as Projector
+}
+database "PostgreSQL" as PG
+component "Identity and roles" as D1
+component "Courses and content metadata" as D2
+component "Enrollment and progress" as D3
+component "Assessment and certificates" as D4
+component "Goals, reviews, moderation" as D5
+component "Outbox records" as D6
+database "Analytics Read Models" as Analytics
+cloud "Media Object Storage" as Media
+Local <--> Sync : pull/push changes
+Sync --> Tx
+Tx --> D1
+Tx --> D2
+Tx --> D3
+Tx --> D4
+Tx --> D5
+Tx --> D6 : same transaction
+D6 --> Publisher
+Publisher --> Projector
+Projector --> Analytics
+Tx --> Media : metadata/reference only
+note right of Local
+Local data is a cache and offline resilience mechanism.
+The server remains authoritative.
+end note
+@enduml

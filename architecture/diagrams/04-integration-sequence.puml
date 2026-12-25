@@ -1,0 +1,28 @@
+@startuml
+title LY-ELEARNING-PORTAL - Course Enrollment Integration Sequence
+autonumber
+actor Learner
+participant "Flutter / Web Client" as Client
+participant "FastAPI API" as API
+participant "Enrollment Module" as Enrollment
+database "PostgreSQL" as DB
+participant "Outbox Publisher" as Outbox
+participant "Course Analytics" as Analytics
+participant "Future Payment Adapter" as Payment
+Learner -> Client : select course and enroll
+Client -> API : POST /v1/enrollments
+API -> Enrollment : request enrollment
+Enrollment -> Payment : simulated authorization
+Payment --> Enrollment : approved (MVP simulation)
+Enrollment -> DB : persist enrollment and outbox event
+DB --> Enrollment : committed
+Enrollment --> API : enrollment created
+API --> Client : enrollment response
+Client --> Learner : show course access
+Outbox -> Analytics : publish EnrollmentCreated
+Analytics -> DB : update derived metrics
+note over Payment
+Real payment provider is outside MVP.
+The adapter boundary allows later replacement.
+end note
+@enduml

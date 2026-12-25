@@ -1,0 +1,25 @@
+@startuml
+title LY-ELEARNING-PORTAL - System Context
+left to right direction
+skinparam componentStyle rectangle
+actor Learner
+actor Instructor
+actor Administrator
+rectangle "Learnerly E-Learning Portal" as Portal {
+  component "Mobile Client" as Mobile
+  component "Web Client" as Web
+  component "Shared FastAPI Backend" as API
+}
+database "PostgreSQL" as DB
+cloud "Media Storage" as Media
+cloud "Future External Providers" as External
+Learner --> Mobile : browse, enroll, learn, review
+Instructor --> Mobile : author and manage courses
+Administrator --> Web : approve and moderate
+Learner --> Web : later web access
+Mobile --> API : versioned HTTPS API
+Web --> API : versioned HTTPS API
+API --> DB : transactional data
+API --> Media : course media
+API ..> External : replaceable adapters
+@enduml
