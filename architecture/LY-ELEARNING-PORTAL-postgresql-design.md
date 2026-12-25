@@ -1,7 +1,9 @@
 # LY-ELEARNING-PORTAL — PostgreSQL Schema Baseline
 
 Project ID: `LY-ELEARNING-PORTAL`
-Status: Draft for approval
+Status: High-level design approved; detailed schema draft
+Approved by: User
+Approval date: 2026-12-26
 Source: `architecture/LY-ELEARNING-PORTAL-module-design.md`
 
 ## Schema organization
