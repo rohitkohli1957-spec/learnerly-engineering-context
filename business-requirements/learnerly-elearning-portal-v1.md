@@ -226,24 +226,38 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 - `REPORT-001`: Administrators can view marketplace, learning, commerce, and completion metrics.
 - `REPORT-002`: Reporting must not expose learner personal data beyond the administrator's authorization.
 
-## 9. Decision log
+## 9. MVP scope clarification
+
+The following items are not MVP feature scope. They are future product-policy or
+commercial decisions and must not block the initial learning-portal architecture unless
+the product owner later brings them into scope:
+
+- Subscription plans
+- Real payment-provider selection and production payment operations
+- Instructor revenue sharing and payouts
+- External certification-provider credentials
+- Offline learning and downloadable video
+- Ratings and reviews
+- Multi-region currency, tax, refund, and consumer-protection policy
+
+The MVP may use explicit development assumptions for course access, progress storage,
+internal certificates, and administrator review so the core portal can be designed and
+tested without implementing those future capabilities.
+
+## 10. Decision log
 
 The following are proposed product decisions. Only rows marked `Approved` are binding.
 
 | ID | Decision | Proposed default | Status |
 |---|---|---|---|
-| `DEC-001` | Commerce model | One-time course purchase for MVP | Needs confirmation |
-| `DEC-002` | Payments | Integrate a real payment provider before production; use a test provider/sandbox during development | Needs confirmation |
-| `DEC-003` | Instructor publication | Administrator approval required for MVP | Proposed |
-| `DEC-004` | Progress ownership | Backend is the source of truth; Flutter may cache locally for resilience | Proposed |
-| `DEC-005` | Offline learning | Not included in MVP | Proposed |
-| `DEC-006` | Certificates | Internal Learnerly certificates first; external providers later | Proposed |
-| `DEC-007` | Goals | Multiple career and certification goals per learner | Proposed |
-| `DEC-008` | Reviews | Defer ratings and reviews until after core learning flow | Proposed |
-| `DEC-009` | Revenue sharing | Defer instructor payouts until commerce is proven | Proposed |
-| `DEC-010` | Platform backend | Keep one shared FastAPI backend with PostgreSQL persistence | Proposed |
+| `DEC-001` | Course access | Use an MVP entitlement/access placeholder; production commerce is later scope | Proposed |
+| `DEC-002` | Instructor publication | Administrator approval is a future policy; MVP may use a controlled seed/admin workflow | Proposed |
+| `DEC-003` | Progress ownership | Backend is the future source of truth; Flutter may cache locally for resilience | Proposed |
+| `DEC-004` | Certificates | Internal Learnerly certificates are the future direction; MVP may use a completion record | Proposed |
+| `DEC-005` | Goals | Multiple career and certification goals are supported in the product model, but advanced recommendations are later scope | Proposed |
+| `DEC-006` | Platform backend | Keep one shared FastAPI backend with PostgreSQL persistence | Proposed |
 
-## 10. Assumptions
+## 11. Assumptions
 
 - The first client remains Flutter.
 - The shared backend remains FastAPI.
@@ -252,20 +266,19 @@ The following are proposed product decisions. Only rows marked `Approved` are bi
 - Payment-provider selection has not yet been made.
 - The Instructor repository is not currently available for inspection.
 
-## 11. Open decisions for review
+## 12. Deferred product decisions
 
-1. Is the MVP one-time course purchase only, or does it include subscriptions?
-2. Will payments be real in the MVP or initially simulated?
-3. Will instructors receive revenue sharing?
-4. Are certificates internal Learnerly certificates or external credentials?
-5. Must every course receive administrator approval before publication?
-6. Should progress synchronize between local SQLite and the backend?
-7. Is offline learning required?
-8. Can a learner have multiple career and certification goals?
-9. Are ratings and reviews part of the MVP?
-10. Which currencies, regions, tax, refund, and consumer-protection rules apply?
+1. Subscription versus one-time purchase model
+2. Production payment provider and payment operations
+3. Instructor revenue sharing and payout rules
+4. Internal certificates versus external credentials
+5. Formal administrator publication workflow
+6. Local SQLite and backend synchronization policy
+7. Offline learning and downloadable content
+8. Ratings and reviews
+9. Supported currencies, regions, tax, refunds, and consumer-protection rules
 
-## 12. Review decision
+## 13. Review decision
 
 Version 0.1 was approved as the business baseline. Version 0.2 adds module-level
 requirements and proposed product decisions, so this revision requires review before
