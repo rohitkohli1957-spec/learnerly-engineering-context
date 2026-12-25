@@ -2,7 +2,9 @@
 
 Project ID: `LY-ELEARNING-PORTAL`
 Source: `business-requirements/LY-ELEARNING-PORTAL-mvp.md`
-Status: Draft for review
+Status: Approved
+Approved by: User
+Approval date: 2026-12-26
 
 ## Business capabilities
 
