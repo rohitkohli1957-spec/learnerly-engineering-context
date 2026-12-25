@@ -1,8 +1,8 @@
 # Learnerly E-Learning Portal — Business Requirements Draft
 
 Document ID: `BR-LY-001`  
-Version: `0.2`  
-Status: `APPROVED FOR ARCHITECTURE`  
+Version: `0.3`  
+Status: `DRAFT — SECURITY REQUIREMENTS DEFERRED`  
 Date: `2026-12-26`
 
 ## 1. Product vision
@@ -47,7 +47,7 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 ### Learner and identity
 
 - `LRN-001`: A learner can create and manage a profile.
-- `LRN-002`: A learner can access only the courses and features allowed for their account.
+- `LRN-002`: Future scope: a learner can access only the courses and features allowed for their account.
 - `LRN-003`: The platform must preserve the learner's existing profile and progress migration path.
 
 ### Course marketplace
@@ -106,7 +106,7 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 ## 5. Non-functional requirements
 
 - `NFR-001`: The mobile client and FastAPI backend must use explicit, versioned API contracts.
-- `NFR-002`: Purchase, access, progress, and certificate data must be protected from unauthorized access.
+- `NFR-002`: Future scope: purchase, access, progress, and certificate data must be protected from unauthorized access.
 - `NFR-003`: Progress updates should be durable and resilient to retries or intermittent connectivity.
 - `NFR-004`: The platform must support clear error messages for purchase, access, and progress failures.
 - `NFR-005`: The system must preserve existing repository conventions and avoid unnecessary rewrites.
@@ -115,11 +115,11 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 ## 6. Business rules
 
 - `RULE-001`: Unpublished courses cannot be purchased or displayed as marketplace offerings.
-- `RULE-002`: Paid lesson content requires a valid entitlement or approved free preview rule.
+- `RULE-002`: Future scope: paid lesson content requires a valid entitlement or approved free preview rule.
 - `RULE-003`: A learner's progress is scoped to that learner and course lesson.
 - `RULE-004`: Certificate eligibility must be deterministic and auditable.
 - `RULE-005`: Refund and entitlement behavior must be explicit before payment implementation.
-- `RULE-006`: Learner, instructor, and administrator capabilities must be separated.
+- `RULE-006`: Future scope: learner, instructor, and administrator capabilities must be separated.
 
 ## 7. MVP boundary
 
@@ -151,10 +151,10 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 ### 8.1 Identity and access
 
 - `ID-001`: A person can register, sign in, sign out, and recover access.
-- `ID-002`: The platform distinguishes learner, instructor, and administrator capabilities.
+- `ID-002`: Future scope: the platform distinguishes learner, instructor, and administrator capabilities.
 - `ID-003`: A user can update profile, preferences, and notification settings.
-- `ID-004`: Access to purchased learning content is evaluated server-side.
-- `ID-005`: Account and authorization events are auditable.
+- `ID-004`: Future scope: access to purchased learning content is evaluated server-side.
+- `ID-005`: Future scope: account and authorization events are auditable.
 
 ### 8.2 Course catalog and discovery
 
@@ -224,7 +224,7 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 - `COMMS-002`: The platform can notify instructors about course review decisions.
 - `COMMS-003`: Users can control non-essential notification preferences.
 - `REPORT-001`: Administrators can view marketplace, learning, commerce, and completion metrics.
-- `REPORT-002`: Reporting must not expose learner personal data beyond the administrator's authorization.
+- `REPORT-002`: Future scope: reporting must not expose learner personal data beyond the administrator's authorization.
 
 ## 9. MVP scope clarification
 
@@ -280,13 +280,14 @@ The following are proposed product decisions. Only rows marked `Approved` are bi
 
 ## 13. Review decision
 
-Version 0.1 was approved as the business baseline. Version 0.2 adds module-level
-requirements and clarifies the MVP boundary. This revision is approved as the business
-baseline for architecture.
+Version 0.1 was approved as the business baseline. Version 0.2 added module-level
+requirements and clarified the MVP boundary. Version 0.3 defers security requirements
+from the current MVP and requires review before architecture proceeds.
 
 Approval ID: `BR-LY-001-APPROVED` for version 0.1  
 Approved by: `User`  
 Approved date: `2026-12-26`  
-Revision approval: `BR-LY-001-V0.2-APPROVED`  
+Revision approval: `BR-LY-001-V0.2-APPROVED` for version 0.2  
 Revision approved by: `User`  
-Revision approved date: `2026-12-26`
+Revision approved date: `2026-12-26`  
+Version 0.3 approval: `TBD`

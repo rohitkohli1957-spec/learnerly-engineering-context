@@ -27,7 +27,7 @@ is part of this architecture.
 
 - **Correctness:** purchase/access, progress, and certificate eligibility must be durable
   and auditable.
-- **Security:** authorization is enforced by the backend; clients never decide entitlement.
+- **Security:** deferred from the current MVP architecture; it must be revisited before production use.
 - **Maintainability:** domain modules own their rules and avoid a single giant `main.py`.
 - **Compatibility:** existing course-read endpoints remain stable during migration.
 - **Testability:** domain services, API contracts, migrations, and Flutter repositories are
@@ -40,7 +40,7 @@ is part of this architecture.
 
 | Module | Owns | Initial classification |
 |---|---|---|
-| Identity & Access | users, roles, authentication, authorization | Supporting |
+| Identity & Access | future users, roles, authentication, authorization | Deferred |
 | Catalog | courses, sections, lessons, resources, categories, skills | Core |
 | Commerce / Entitlements | orders, payment state, course access | Supporting; production payment deferred |
 | Learning | enrollments, lesson progress, course completion | Core |
@@ -103,7 +103,7 @@ idempotent by provider event ID. Certificates must retain a stable verification 
 ```text
 app/
   main.py
-  core/                 # config, database session, errors, security primitives
+  core/                 # config, database session, and errors
   api/                  # versioned routers and shared API schemas
   identity/
   catalog/
@@ -173,15 +173,11 @@ OpenAPI is the shared contract. Every write endpoint needs explicit request/resp
 schemas, stable error shapes, idempotency behavior where retries are possible, and client
 impact review.
 
-## 9. Security boundaries
+## 9. Security scope
 
-- The backend, not Flutter, decides whether a learner owns course access.
-- Instructor writes are scoped to owned draft courses.
-- Administrator actions require explicit administrator authorization and audit events.
-- Payment-provider callbacks must be authenticated and deduplicated.
-- Sensitive fields are excluded from client response models by default.
-- Authentication and RBAC are architectural dependencies but remain separate implementation
-  decisions because the current backend has neither.
+Authentication, authorization, RBAC, entitlement enforcement, payment-callback security,
+and security audit requirements are deferred from the current MVP architecture. They must
+be designed and approved before any production deployment or real payment integration.
 
 ## 10. Delivery slices
 
@@ -229,6 +225,7 @@ teams.
 6. Instructor/admin client boundary and whether admin is Flutter or web
 7. Media storage and video delivery provider
 8. Availability, latency, retention, backup, and recovery targets
+9. Future authentication, authorization, and RBAC design
 
 ## 14. Approval
 

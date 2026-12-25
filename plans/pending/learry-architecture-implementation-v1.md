@@ -24,8 +24,8 @@ modular monolith: Flutter clients, one shared FastAPI backend, and PostgreSQL.
    existing Flutter architecture unnecessarily.
 6. **Authoring and administration** — implement draft courses, submission/review, and scoped
    administration after the learning core is stable.
-7. **Verification** — API contract tests, PostgreSQL integration tests, Flutter tests, security
-   authorization tests, migration checks, and regression validation.
+7. **Verification** — API contract tests, PostgreSQL integration tests, Flutter tests,
+   migration checks, and regression validation. Security authorization tests are deferred.
 
 ## Dependencies
 
@@ -37,7 +37,8 @@ API contract and tests.
 
 No LangGraph, Docker, Kubernetes, AWS, second backend, or unrelated product-code changes.
 Do not silently add production payment integration, subscriptions, offline learning, ratings,
-external credentials, or regional commerce policies; those remain deferred scope.
+external credentials, regional commerce policies, authentication, RBAC, or authorization;
+those remain deferred scope.
 
 ## Approval gate
 
