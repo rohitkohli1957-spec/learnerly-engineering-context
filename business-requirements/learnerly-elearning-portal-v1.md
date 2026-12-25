@@ -1,8 +1,8 @@
 # Learnerly E-Learning Portal — Business Requirements Draft
 
 Document ID: `BR-LY-001`  
-Version: `0.1`  
-Status: `APPROVED FOR ARCHITECTURE`  
+Version: `0.2`  
+Status: `DRAFT — MODULE REQUIREMENTS AND DECISIONS NEED REVIEW`  
 Date: `2026-12-26`
 
 ## 1. Product vision
@@ -146,7 +146,104 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 - Advanced AI recommendations
 - Multi-region tax and currency support
 
-## 8. Assumptions
+## 8. Module-level business requirements
+
+### 8.1 Identity and access
+
+- `ID-001`: A person can register, sign in, sign out, and recover access.
+- `ID-002`: The platform distinguishes learner, instructor, and administrator capabilities.
+- `ID-003`: A user can update profile, preferences, and notification settings.
+- `ID-004`: Access to purchased learning content is evaluated server-side.
+- `ID-005`: Account and authorization events are auditable.
+
+### 8.2 Course catalog and discovery
+
+- `CAT-001`: The catalog contains courses with title, description, level, category, price,
+  instructor, skills, duration, and publication state.
+- `CAT-002`: Learners can search, filter, sort, and view course details.
+- `CAT-003`: A course can provide preview lessons before purchase.
+- `CAT-004`: Only approved and published courses are discoverable as purchasable courses.
+- `CAT-005`: Course changes preserve existing learner enrollments and progress.
+
+### 8.3 Commerce and entitlement
+
+- `COM-001`: A learner can place an order for an eligible course.
+- `COM-002`: The platform records order status separately from payment-provider status.
+- `COM-003`: A successful payment creates a course entitlement.
+- `COM-004`: Duplicate payment callbacks do not create duplicate entitlements.
+- `COM-005`: Learners can view order history, receipts, and refund status.
+- `COM-006`: Refund and entitlement behavior is explicit and auditable.
+
+### 8.4 Learning delivery and progress
+
+- `LEARN-001`: A course contains ordered sections and lessons.
+- `LEARN-002`: Lessons can contain video, text, downloadable resources, and completion rules.
+- `LEARN-003`: A learner can resume from the last known position.
+- `LEARN-004`: The platform records lesson started, lesson completed, and course completed states.
+- `LEARN-005`: Progress updates are retry-safe and do not move backward accidentally.
+- `LEARN-006`: Learners can view active, completed, and saved courses.
+
+### 8.5 Career goals and skills
+
+- `GOAL-001`: A learner can select or define one or more career goals.
+- `GOAL-002`: A career goal maps to required and recommended skills.
+- `GOAL-003`: A learner can record current skill confidence or evidence where supported.
+- `GOAL-004`: The platform shows skill gaps between a learner's current state and goal.
+- `GOAL-005`: The platform recommends courses connected to the missing skills.
+- `GOAL-006`: A learner can track progress toward each career goal.
+
+### 8.6 Certification goals and credentials
+
+- `CRED-001`: A learner can create a certification goal with provider, name, and target date.
+- `CRED-002`: A certification goal maps to required knowledge areas or skills.
+- `CRED-003`: The platform recommends relevant courses for the certification goal.
+- `CRED-004`: Internal certificates are issued only after defined completion criteria are met.
+- `CRED-005`: Issued certificates have a unique verification identifier.
+- `CRED-006`: A learner can view and share a verifiable certificate.
+
+### 8.7 Instructor and course authoring
+
+- `AUTHOR-001`: An instructor can create a draft course and manage its metadata.
+- `AUTHOR-002`: An instructor can create, reorder, edit, and remove sections and lessons.
+- `AUTHOR-003`: An instructor can attach approved media and learning resources.
+- `AUTHOR-004`: An instructor can submit a draft for review and see review status.
+- `AUTHOR-005`: An instructor cannot publish or alter administrator-owned publication state.
+- `AUTHOR-006`: An instructor can view enrollment, progress, and completion metrics for owned courses.
+
+### 8.8 Administration and moderation
+
+- `ADMIN-004`: Administrators can manage users, roles, categories, skills, and course states.
+- `ADMIN-005`: Administrators can approve, reject, request changes, publish, unpublish, or archive courses.
+- `ADMIN-006`: Administrators can moderate reviews, reports, course content, and certificates.
+- `ADMIN-007`: Administrators can inspect purchase, refund, entitlement, and audit records.
+- `ADMIN-008`: Administrative actions require an identified administrator and are auditable.
+
+### 8.9 Notifications and reporting
+
+- `COMMS-001`: The platform can notify learners about purchase, progress, completion, and certificate events.
+- `COMMS-002`: The platform can notify instructors about course review decisions.
+- `COMMS-003`: Users can control non-essential notification preferences.
+- `REPORT-001`: Administrators can view marketplace, learning, commerce, and completion metrics.
+- `REPORT-002`: Reporting must not expose learner personal data beyond the administrator's authorization.
+
+## 9. Decision log
+
+The following are proposed product decisions. Only rows marked `Approved` are binding.
+
+| ID | Decision | Proposed default | Status |
+|---|---|---|---|
+| `DEC-001` | Commerce model | One-time course purchase for MVP | Needs confirmation |
+| `DEC-002` | Payments | Integrate a real payment provider before production; use a test provider/sandbox during development | Needs confirmation |
+| `DEC-003` | Instructor publication | Administrator approval required for MVP | Proposed |
+| `DEC-004` | Progress ownership | Backend is the source of truth; Flutter may cache locally for resilience | Proposed |
+| `DEC-005` | Offline learning | Not included in MVP | Proposed |
+| `DEC-006` | Certificates | Internal Learnerly certificates first; external providers later | Proposed |
+| `DEC-007` | Goals | Multiple career and certification goals per learner | Proposed |
+| `DEC-008` | Reviews | Defer ratings and reviews until after core learning flow | Proposed |
+| `DEC-009` | Revenue sharing | Defer instructor payouts until commerce is proven | Proposed |
+| `DEC-010` | Platform backend | Keep one shared FastAPI backend with PostgreSQL persistence | Proposed |
+
+## 10. Assumptions
 
 - The first client remains Flutter.
 - The shared backend remains FastAPI.
@@ -155,7 +252,7 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 - Payment-provider selection has not yet been made.
 - The Instructor repository is not currently available for inspection.
 
-## 9. Open decisions for review
+## 11. Open decisions for review
 
 1. Is the MVP one-time course purchase only, or does it include subscriptions?
 2. Will payments be real in the MVP or initially simulated?
@@ -168,11 +265,13 @@ Exact targets are open decisions and must be agreed before architecture finaliza
 9. Are ratings and reviews part of the MVP?
 10. Which currencies, regions, tax, refund, and consumer-protection rules apply?
 
-## 10. Review decision
+## 12. Review decision
 
-This document is approved as the business baseline for architecture. Implementation still
-requires a separately approved architecture and implementation plan.
+Version 0.1 was approved as the business baseline. Version 0.2 adds module-level
+requirements and proposed product decisions, so this revision requires review before
+architecture begins.
 
-Approval ID: `BR-LY-001-APPROVED`  
+Approval ID: `BR-LY-001-APPROVED` for version 0.1  
 Approved by: `User`  
-Approved date: `2026-12-26`
+Approved date: `2026-12-26`  
+Revision approval: `TBD`
