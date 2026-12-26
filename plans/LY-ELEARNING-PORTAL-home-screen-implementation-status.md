@@ -1,0 +1,69 @@
+# LY-ELEARNING-PORTAL Home Screen Implementation Status
+
+Reference requirements:
+
+- [Home screen requirements](../requirements/LY-ELEARNING-PORTAL-home-screen-requirements.md)
+- Stitch Home HTML and assets under `Asset-Scrreens/stitch_learnerly_e_learning_mobile_app_ui/1._home/`
+
+## Status legend
+
+- `Not Started`: no implementation has been verified.
+- `In Progress`: implementation has started but acceptance criteria are incomplete.
+- `Blocked`: implementation cannot continue because of a dependency or decision.
+- `Complete`: implementation and relevant validation are verified.
+
+## Task status
+
+| ID | Task | Repository | Status | Evidence / notes |
+|---|---|---|---|---|
+| H-01 | Read and baseline the Stitch Home HTML and screenshot | Context | Complete | HTML and screenshot reviewed. |
+| H-02 | Define Home requirements and API mapping | Context | Complete | `requirements/LY-ELEARNING-PORTAL-home-screen-requirements.md`; commit `bf96506`. |
+| H-03 | Verify authenticated user profile data | Backend/Mobile | Complete | `GET /api/v1/auth/me` returns `display_name`; Flutter stores profile data. |
+| H-04 | Render `Welcome, {display_name}` on Home | Mobile | Not Started | Home still uses a static greeting. |
+| H-05 | Verify learner enrollment and progress response | Backend/Mobile | In Progress | Enrollment and progress APIs exist; current Home integration is incomplete. |
+| H-06 | Render Continue Learning from enrollment/progress data | Mobile | In Progress | Existing continue card uses loaded course/local completion; current lesson and remote progress presentation remain incomplete. |
+| H-07 | Add categories API | Backend | Complete | `GET /api/v1/categories`; commit `af50ab7`. |
+| H-08 | Load categories from backend on Explore/Search | Mobile | Not Started | Explore still has local category filter values. |
+| H-09 | Add recent/trending course query support | Backend | Complete | `GET /api/v1/courses?sort=recent` and `sort=trending`; commit `af50ab7`. |
+| H-10 | Load recommended courses from backend | Mobile | Not Started | Existing API client support is not yet wired into Home sections. |
+| H-11 | Load trending courses from backend | Mobile | Not Started | Endpoint exists; Home still receives one general course list. |
+| H-12 | Load recently added courses from backend | Mobile | Not Started | Endpoint exists; Home still receives one general course list. |
+| H-13 | Render Recommended horizontal carousel | Mobile | In Progress | Horizontal carousel exists using `CourseHorizontalCard`; data source is not yet dedicated recommendations. |
+| H-14 | Render Trending horizontal carousel | Mobile | In Progress | Horizontal carousel exists; it currently uses the general course list. |
+| H-15 | Render Recently Added horizontal carousel | Mobile | In Progress | Horizontal carousel exists; it currently uses the general course list. |
+| H-16 | Remove hardcoded categories from Home | Mobile | Not Started | Home still contains local category chips. |
+| H-17 | Add shared loading components | Mobile | In Progress | `AppLoading` and `LoadingButton` exist; screen-wide skeleton/error components remain. |
+| H-18 | Add shared error and retry components | Mobile | Not Started | No common `AppErrorState` implementation verified. |
+| H-19 | Add shared empty-state component | Mobile | Not Started | No common `AppEmptyState` implementation verified. |
+| H-20 | Add five-tab footer | Mobile | Complete | Home, Explore, My Learning, Career, Profile; commit `892c96d`. |
+| H-21 | Verify Home loading states | Mobile | Not Started | Requires section-level API loading integration. |
+| H-22 | Verify Home empty and error states | Mobile | Not Started | Requires section-level API loading integration. |
+| H-23 | Add Home widget tests | Mobile | Not Started | Existing widget tests cover basic dashboard navigation only. |
+| H-24 | Verify backend tests | Backend | Complete | `pytest -q`: 5 passed after backend API changes. |
+| H-25 | Verify Flutter analyzer and tests | Mobile | Complete | `flutter analyze`: no issues; `flutter test`: all tests passed after latest verified run. |
+| H-26 | Build and inspect Home on physical Android device | Mobile | Not Started | APK builds have been performed, but final Stitch comparison is pending. |
+| H-27 | Update this status document after every verified task batch | Context | In Progress | This document is the tracking source; update after each implementation batch. |
+
+## Update protocol
+
+After completing a task:
+
+1. Change its status in this table.
+2. Add the implementation commit or verification command to `Evidence / notes`.
+3. Update the date and batch summary below.
+4. Do not mark a task `Complete` based only on code creation; run the relevant test or device verification.
+
+## Batch history
+
+| Batch | Date | Completed tasks | Validation |
+|---|---|---|---|
+| Baseline and contract | 2026-12-26 | H-01, H-02, H-07, H-09, H-20, H-24, H-25 | Backend tests and Flutter analyzer/tests passed. |
+
+## Current summary
+
+- Complete: 8 tasks
+- In Progress: 7 tasks
+- Not Started: 12 tasks
+- Blocked: 0 tasks
+
+This summary must be recalculated whenever the task table changes.
