@@ -19,7 +19,7 @@ Reference requirements:
 | H-01 | Read and baseline the Stitch Home HTML and screenshot | Context | Complete | HTML and screenshot reviewed. |
 | H-02 | Define Home requirements and API mapping | Context | Complete | `requirements/LY-ELEARNING-PORTAL-home-screen-requirements.md`; commit `bf96506`. |
 | H-03 | Verify authenticated user profile data | Backend/Mobile | Complete | `GET /api/v1/auth/me` returns `display_name`; Flutter stores profile data. |
-| H-04 | Render `Welcome, {display_name}` on Home | Mobile | Not Started | Home still uses a static greeting. |
+| H-04 | Render `Welcome, {display_name}` on Home | Mobile | Complete | Profile is passed through `MainShell`; Home renders `display_name` with a safe fallback. Flutter analyzer/tests passed; widget coverage added. |
 | H-05 | Verify learner enrollment and progress response | Backend/Mobile | In Progress | Enrollment and progress APIs exist; current Home integration is incomplete. |
 | H-06 | Render Continue Learning from enrollment/progress data | Mobile | In Progress | Existing continue card uses loaded course/local completion; current lesson and remote progress presentation remain incomplete. |
 | H-07 | Add categories API | Backend | Complete | `GET /api/v1/categories`; commit `af50ab7`. |
@@ -58,12 +58,13 @@ After completing a task:
 | Batch | Date | Completed tasks | Validation |
 |---|---|---|---|
 | Baseline and contract | 2026-12-26 | H-01, H-02, H-07, H-09, H-20, H-24, H-25 | Backend tests and Flutter analyzer/tests passed. |
+| H-04 dynamic greeting | 2026-12-26 | H-04 | `flutter analyze` passed; `flutter test` passed (3 tests). Authenticated and fallback greeting widget coverage added. |
 
 ## Current summary
 
-- Complete: 8 tasks
+- Complete: 9 tasks
 - In Progress: 7 tasks
-- Not Started: 12 tasks
+- Not Started: 11 tasks
 - Blocked: 0 tasks
 
 This summary must be recalculated whenever the task table changes.
