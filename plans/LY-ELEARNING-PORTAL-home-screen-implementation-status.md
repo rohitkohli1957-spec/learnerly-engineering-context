@@ -20,7 +20,7 @@ Reference requirements:
 | H-02 | Define Home requirements and API mapping | Context | Complete | `requirements/LY-ELEARNING-PORTAL-home-screen-requirements.md`; commit `bf96506`. |
 | H-03 | Verify authenticated user profile data | Backend/Mobile | Complete | `GET /api/v1/auth/me` returns `display_name`; Flutter stores profile data. |
 | H-04 | Render `Welcome, {display_name}` on Home | Mobile | Complete | Profile is passed through `MainShell`; Home renders `display_name` with a safe fallback. Flutter analyzer/tests passed; widget coverage added. |
-| H-05 | Verify learner enrollment and progress response | Backend/Mobile | In Progress | Enrollment and progress APIs exist; current Home integration is incomplete. |
+| H-05 | Verify learner enrollment and progress response | Backend/Mobile | Complete | Enrollment response now includes progress percent, completed/total lesson counts, and next lesson ID; Flutter handles the backend array response. Backend 6 tests and Flutter analyzer/tests passed. |
 | H-06 | Render Continue Learning from enrollment/progress data | Mobile | In Progress | Existing continue card uses loaded course/local completion; current lesson and remote progress presentation remain incomplete. |
 | H-07 | Add categories API | Backend | Complete | `GET /api/v1/categories`; commit `af50ab7`. |
 | H-08 | Load categories from backend on Explore/Search | Mobile | Not Started | Explore still has local category filter values. |
@@ -59,11 +59,12 @@ After completing a task:
 |---|---|---|---|
 | Baseline and contract | 2026-12-26 | H-01, H-02, H-07, H-09, H-20, H-24, H-25 | Backend tests and Flutter analyzer/tests passed. |
 | H-04 dynamic greeting | 2026-12-26 | H-04 | `flutter analyze` passed; `flutter test` passed (3 tests). Authenticated and fallback greeting widget coverage added. |
+| H-05 enrollment contract | 2026-12-26 | H-05 | `python3 -m pytest -q` passed (6 tests); `flutter analyze` and `flutter test` passed. Backend/mobile enrollment response contract verified. |
 
 ## Current summary
 
-- Complete: 9 tasks
-- In Progress: 7 tasks
+- Complete: 10 tasks
+- In Progress: 6 tasks
 - Not Started: 11 tasks
 - Blocked: 0 tasks
 
